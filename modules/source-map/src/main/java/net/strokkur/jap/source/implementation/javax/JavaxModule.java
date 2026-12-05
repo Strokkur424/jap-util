@@ -34,7 +34,7 @@ public record JavaxModule(
 
   String moduleName,
   List<SourceAnnotation> annotations
-) implements SourceModule {
+) implements SourceModule, JavaxElement {
   @Override
   public String toString() {
     return "JavaxModule{" +

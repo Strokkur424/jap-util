@@ -46,7 +46,7 @@ public record JavaxMethod(
   List<SourceType> thrown,
   SourceType returnType,
   String name
-) implements SourceMethod {
+) implements SourceMethod, JavaxElement {
   @Override
   public List<SourceMethodParameter> parameters() {
     return lazyParameters.get();

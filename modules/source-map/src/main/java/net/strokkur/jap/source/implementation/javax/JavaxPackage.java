@@ -35,7 +35,7 @@ public record JavaxPackage(
 
   CodePackage codePackage,
   List<SourceAnnotation> annotations
-) implements SourcePackage {
+) implements SourcePackage, JavaxElement {
 
   @Override
   public String toString() {

@@ -36,7 +36,7 @@ public record JavaxMethodParameter(
   List<SourceAnnotation> annotations,
   SourceType type,
   String name
-) implements SourceMethodParameter {
+) implements SourceMethodParameter, JavaxElement {
   @Override
   public String toString() {
     return type.toType() + " " + name;
