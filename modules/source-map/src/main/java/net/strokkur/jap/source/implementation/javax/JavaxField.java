@@ -44,7 +44,7 @@ public record JavaxField(
   SourceType type,
   String name,
   @Nullable ConvertToExpression initializer
-) implements SourceField {
+) implements SourceField, JavaxElement {
   @Override
   public String toString() {
     return "JavaxField{" +

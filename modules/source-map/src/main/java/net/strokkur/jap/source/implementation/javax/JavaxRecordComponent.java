@@ -36,7 +36,7 @@ public record JavaxRecordComponent(
   List<SourceAnnotation> annotations,
   SourceType type,
   String name
-) implements SourceRecordComponent {
+) implements SourceRecordComponent, JavaxElement {
 
   @Override
   public String toString() {
