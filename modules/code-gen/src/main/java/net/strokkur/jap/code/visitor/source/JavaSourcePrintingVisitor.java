@@ -43,6 +43,7 @@ import net.strokkur.jap.code.classmodel.CodeRecordComponent;
 import net.strokkur.jap.code.classmodel.MethodLike;
 import net.strokkur.jap.code.documentation.AbstractDocumentationRenderer;
 import net.strokkur.jap.code.documentation.CodeDocumentation;
+import net.strokkur.jap.code.expression.ArrayInitExpression;
 import net.strokkur.jap.code.expression.AssignExpression;
 import net.strokkur.jap.code.expression.CastExpression;
 import net.strokkur.jap.code.expression.CodeExpression;
@@ -583,6 +584,26 @@ public class JavaSourcePrintingVisitor extends AbstractSourcePrintingVisitor {
             builder.append(type.accept(this));
           }
           appendInvocationParams(builder, parameters, style, hasLambdaBlock);
+        }
+
+        case ArrayInitExpression array -> {
+          if (array.type() != null) {
+            builder.append("new ");
+            builder.append(array.type().accept(this));
+          }
+          if (array.values() == null) {
+            builder.append("[");
+            builder.append(array.arrayLength());
+            builder.append("]");
+          } else {
+            if (array.type() != null) {
+              builder.append("[");
+              builder.append("]");
+            }
+            builder.append("{");
+            builder.append(joining(array.values()));
+            builder.append("}");
+          }
         }
 
         case FieldAccess(@Nullable FieldMethodSource source, String fieldName) -> {

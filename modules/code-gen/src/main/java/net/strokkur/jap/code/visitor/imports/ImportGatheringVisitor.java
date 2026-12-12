@@ -41,6 +41,7 @@ import net.strokkur.jap.code.classmodel.CodePrimaryConstructor;
 import net.strokkur.jap.code.classmodel.CodeRecord;
 import net.strokkur.jap.code.classmodel.CodeRecordComponent;
 import net.strokkur.jap.code.documentation.CodeDocumentation;
+import net.strokkur.jap.code.expression.ArrayInitExpression;
 import net.strokkur.jap.code.expression.AssignExpression;
 import net.strokkur.jap.code.expression.CastExpression;
 import net.strokkur.jap.code.expression.CodeExpression;
@@ -103,7 +104,10 @@ public class ImportGatheringVisitor implements CodeVisitor<GatheredImports> {
     }
   }
 
-  private GatheredImports collect(Collection<? extends CodeVisitable> collection) {
+  private GatheredImports collect(@Nullable Collection<? extends CodeVisitable> collection) {
+    if (collection == null) {
+      return GatheredImports.empty();
+    }
     return collection.stream()
       .map(visitable -> visitable.accept(this))
       .collect(GatheredImports.collector());
@@ -265,6 +269,11 @@ public class ImportGatheringVisitor implements CodeVisitor<GatheredImports> {
         ctor.type().accept(this),
         collect(ctor.parameters()),
         maybeAccept(ctor.source())
+      );
+
+      case ArrayInitExpression array -> join(
+        maybeAccept(array.type()),
+        collect(array.values())
       );
 
       case FieldAccess field -> maybeAccept(field.source());

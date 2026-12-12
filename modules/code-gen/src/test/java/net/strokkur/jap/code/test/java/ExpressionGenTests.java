@@ -36,6 +36,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Set;
 
+import static net.strokkur.jap.code.expression.Expressions.intExpr;
 import static net.strokkur.jap.code.expression.Expressions.string;
 import static net.strokkur.jap.code.expression.Expressions.variable;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -129,6 +130,25 @@ class ExpressionGenTests extends AbstractGenTest {
       .setSource(variable("variable"))
       .addParameters(Expressions.string("Name"))
       .setStyle(StyleConfig.NEWLINE)
+    );
+  }
+
+  @Test
+  void testArrayInit() {
+    check(
+      Set.of(JavaTypes.STRING),
+      "new String[2]",
+      Expressions.initArray(JavaTypes.STRING, 2)
+    );
+    check(
+      Set.of(),
+      "new int[]{25, 6}",
+      Expressions.initArray(CodePrimitiveType.INT, intExpr(25), intExpr(6))
+    );
+    check(
+      Set.of(),
+      "{7, 12}",
+      Expressions.initArray(intExpr(7), intExpr(12))
     );
   }
 

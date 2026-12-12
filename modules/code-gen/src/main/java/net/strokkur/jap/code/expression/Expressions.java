@@ -93,6 +93,24 @@ public final class Expressions {
       .addParameters(parameters);
   }
 
+  /**
+   * @param arrayType this is the underlying type of the array, not the array type itself
+   */
+  public static ArrayInitExpression initArray(ConvertToType arrayType, int length) {
+    return new ArrayInitExpression(arrayType.toType(), length, null);
+  }
+
+  /**
+   * @param arrayType this is the underlying type of the array, not the array type itself
+   */
+  public static ArrayInitExpression initArray(ConvertToType arrayType, ConvertToExpression... values) {
+    return new ArrayInitExpression(arrayType.toType(), 0, Arrays.stream(values).map(ConvertToExpression::toExpression).toList());
+  }
+
+  public static ArrayInitExpression initArray(ConvertToExpression... values) {
+    return new ArrayInitExpression(null, 0, Arrays.stream(values).map(ConvertToExpression::toExpression).toList());
+  }
+
   public static ConcatExpression concat(ConvertToExpression... expressions) {
     return new ConcatExpression(Arrays.stream(expressions)
       .map(ConvertToExpression::toExpression)
