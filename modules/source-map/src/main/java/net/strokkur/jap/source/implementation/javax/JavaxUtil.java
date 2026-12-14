@@ -71,6 +71,7 @@ public final class JavaxUtil {
   }
 
   public static SourceField convertField(SourceMapProcessor processor, VariableElement element) {
+    final VariableTree tree = (VariableTree) processor.trees().getTree(element);
     return new JavaxField(
       element,
       ElementUtil.getClassLikeFor(processor, (TypeElement) element.getEnclosingElement()),
@@ -78,7 +79,7 @@ public final class JavaxUtil {
       ElementUtil.mapModifiers(element.getModifiers()),
       ElementUtil.mapType(processor, element.asType()),
       element.getSimpleName().toString(),
-      ElementUtil.toLazyMirror(((VariableTree) processor.trees().getTree(element)).getInitializer())
+      ElementUtil.toLazyMirror(tree == null ? null : tree.getInitializer())
     );
   }
 
