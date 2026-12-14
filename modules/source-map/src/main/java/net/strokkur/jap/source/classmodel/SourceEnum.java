@@ -38,6 +38,8 @@ public interface SourceEnum extends SourceClassLike {
   //
   List<SourceField> enumValues();
 
+  List<SourceField> staticFields();
+
   //
   // Other
   //

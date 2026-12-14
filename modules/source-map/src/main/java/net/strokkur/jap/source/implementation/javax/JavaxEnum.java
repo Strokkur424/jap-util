@@ -23,6 +23,7 @@
  */
 package net.strokkur.jap.source.implementation.javax;
 
+import net.strokkur.jap.code.util.Modifiers;
 import net.strokkur.jap.source.SourceMapProcessor;
 import net.strokkur.jap.source.classmodel.SourceEnum;
 import net.strokkur.jap.source.classmodel.SourceField;
@@ -55,5 +56,12 @@ public class JavaxEnum extends JavaxClassLike implements SourceEnum {
   @Override
   public List<SourceField> enumValues() {
     return enumValues.get();
+  }
+
+  @Override
+  public List<SourceField> staticFields() {
+    return allFields().stream()
+      .filter(field -> field.modifiers().contains(Modifiers.STATIC))
+      .toList();
   }
 }
