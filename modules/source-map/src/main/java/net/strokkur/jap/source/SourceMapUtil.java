@@ -48,7 +48,7 @@ public class SourceMapUtil {
 
   // CodeGen type mapping
   public SourceClassLike mapClassType(CodeClassType type) {
-    return parseClassElement(processor.elements().getTypeElement(type.identifiableName()));
+    return parseClassElement(processor.elements().getTypeElement(type.fullyQualifiedName()));
   }
 
   // javax.lang.model.Element mapping
